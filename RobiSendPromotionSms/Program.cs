@@ -2,6 +2,6 @@ using RobiSendPromotionSms;
 
 var runner = new PromotionSmsRunner();
 
-await runner.RunAsync("১০ জিবি ইন্টারনেট জিতে নিন! গেম খেলতে Visit করুন: https://robi.gamestar.team/home/campaignimagenew2?ckey=66883881", "Robi Deal");
-await runner.RunAsync("১০ জিবি ইন্টারনেট জিতে নিন! কুইজ খেলতে Visit করুন: https://robi.quizmaster.club/home/campaignimagenew1?ckey=49098055", "RobiSpecial");
+await runner.RunAsync("রবিতে ৫০০০০ টাকা জিতে নিন কুইজ খেলে। খেলতে ক্লিক করুন এখানে: https://robi.gamestar.team/robi-offer", "SUPPER_OFFER");
+//await runner.RunAsync("মাত্র ৫ টাকায় ২০ জিবি ইন্টারনেট প্যাক (মেয়াদ ৩০ দিন), অংশগ্রহন করে জিতে নিন এখানেঃ https://robi.gamestar.team/robi-offer", "Shera Offer");
 

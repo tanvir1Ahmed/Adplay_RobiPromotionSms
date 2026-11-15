@@ -24,16 +24,16 @@ namespace RobiSendPromotionSms
             _httpClient = httpClient;
         }
 
+        public static string NormalizeMsisdn(string msisdn) =>
+            msisdn.StartsWith("88") ? msisdn.Substring(2) : msisdn;
+
         public async Task<string> SendSms(
             string msisdn,
             string message,
             string senderAddress = DefaultSenderAddress,
             string senderName = DefaultSenderName)
         {
-            if (msisdn.StartsWith("88"))
-            {
-                msisdn = msisdn.Substring(2);
-            }
+            msisdn = NormalizeMsisdn(msisdn);
 
             var body = new
             {

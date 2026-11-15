@@ -27,9 +27,19 @@ namespace RobiSendPromotionSms
         public async Task<List<string>> GetNumbersByIdRangeAsync()
         {
             return await RobiAirtelNumberLists
-            .OrderByDescending(x => x.Id)
+            //.OrderByDescending(x => x.Id)
             .Select(x => x.Numbers!)
             .ToListAsync();
+        }
+
+        public async Task<HashSet<string>> GetNumbersSentTodayAsync()
+        {
+            var numbers = await Database.SqlQueryRaw<string>(
+                "SELECT RecieverNumber AS Value FROM RobiDOB.tbl_RobiSMSLog " +
+                "WHERE CAST(Timestamp AS DATE) = CAST(NOW() AS DATE) AND SMSBody LIKE '%gamestar%' AND RecieverNumber IS NOT NULL")
+                .ToListAsync();
+
+            return numbers.Select(SmsSender.NormalizeMsisdn).ToHashSet();
         }
 
         public async Task SaveSmsLogAsync(

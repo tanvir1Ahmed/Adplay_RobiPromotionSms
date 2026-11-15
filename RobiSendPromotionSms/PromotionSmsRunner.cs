@@ -7,7 +7,9 @@ namespace RobiSendPromotionSms
             Console.CancelKeyPress += (_, e) => e.Cancel = true;
         }
 
-        public int DelayMs { get; set; } = 200;
+        public int SmsPerSecond { get; set; } = BulkSmsSender.DefaultSmsPerSecond;
+
+        public int WorkerCount { get; set; } = BulkSmsSender.DefaultWorkerCount;
 
         public int BatchSize { get; set; } = BulkSmsSender.DefaultBatchSize;
 
@@ -26,7 +28,7 @@ namespace RobiSendPromotionSms
             try
             {
                 return await bulkSender.SendToAllAsync(
-                    message, senderAddress, DelayMs, null,
+                    message, senderAddress, SmsPerSecond, WorkerCount,
                     BatchSize, BatchPause);
             }
             catch
