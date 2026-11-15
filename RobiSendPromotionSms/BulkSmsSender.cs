@@ -18,7 +18,7 @@ namespace RobiSendPromotionSms
 
     public class BulkSmsSender
     {
-        public const int DefaultBatchSize = 1000000;
+        public const int DefaultBatchSize = 50000;
         public const int DefaultSmsPerSecond = 5;
         public const int DefaultWorkerCount = 30;
 
