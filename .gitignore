@@ -21,3 +21,5 @@
 # Local secrets - never commit
 appsettings.json
 RobiSendPromotionSms/appsettings.json
+/RobiSendPromotionSms/obj/Debug/net9.0/RobiSendPromotionSms.csproj.AssemblyReference.cache
+*.stamp
