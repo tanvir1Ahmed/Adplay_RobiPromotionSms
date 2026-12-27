@@ -23,3 +23,5 @@ appsettings.json
 RobiSendPromotionSms/appsettings.json
 /RobiSendPromotionSms/obj/Debug/net9.0/RobiSendPromotionSms.csproj.AssemblyReference.cache
 *.stamp
+/RobiSendPromotionSms/bin/Release/net9.0
+/RobiSendPromotionSms/obj/Release/net9.0
